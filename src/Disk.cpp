@@ -55,3 +55,21 @@ void Disk::Sample(Vector3f& p, Vector3f& normal, float& pdf) const
     normal = glm::normalize(Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(0.0f, 0.0f, 1.0f, 0.0f)));
     pdf = 1.0f / (PI * mRadius * mRadius);
 }
+
+AABB Disk::GetBounds() const
+{
+    const float radius = mRadius;
+    Vector3f corners[4] = {
+        {-radius, -radius, 0.0f}, {radius, -radius, 0.0f}, 
+        {-radius, radius, 0.0f}, {radius, radius, 0.0f}
+    };
+    Matrix4x4 toWorld = m_pSceneObject->GetObjectToWorld();
+    AABB bounds;
+    for (const auto it : corners)
+    {
+        Vector3f w = Vector3f(toWorld * Vector4f(it, 1.0f));
+        bounds.min = glm::min(bounds.min, w);
+        bounds.max = glm::max(bounds.max, w);
+    }
+    return bounds;  
+}

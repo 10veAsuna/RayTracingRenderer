@@ -107,3 +107,15 @@ void SceneObject::CreatePrimitivesFromMesh(const std::string& meshFilePath)
     if (mPrimitives.size() == previousCount)
         throw std::runtime_error("OBJ contains no triangles: " + meshFilePath);
 }
+
+AABB SceneObject::GetBounds() const
+{
+    AABB aabb;
+    for (const auto& primitive : mPrimitives)
+    {
+        AABB bounds = primitive->GetBounds();
+        aabb.min = glm::min(aabb.min, bounds.min);
+        aabb.max = glm::max(aabb.max, bounds.max);
+    }
+    return aabb;  
+}

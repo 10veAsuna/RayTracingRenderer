@@ -95,3 +95,11 @@ void Triangle::Sample(Vector3f& p, Vector3f& normal, float& pdf) const
     normal = mNormal;
     pdf = 1.0f / mArea;
 }
+
+AABB Triangle::GetBounds() const
+{
+    AABB bounds;
+    bounds.min = glm::min(mPositions[0], glm::min(mPositions[1], mPositions[2]));
+    bounds.max = glm::max(mPositions[0], glm::max(mPositions[1], mPositions[2]));
+    return bounds;   
+}

@@ -71,7 +71,10 @@ add_executable(MyRender
     scenes/scene17.xml
     scenes/scene18.xml
     scenes/scene19_1.xml
+    scenes/scene19_2.xml 
         src/MemoryPool.h
+        src/Octree.h
+        src/Octree.cpp
 )
 target_link_libraries(MyRender PRIVATE MyRenderCore minifb::minifb)
 

@@ -10,6 +10,8 @@
 #include "Light.h"
 #include "SceneObject.h"
 
+class Octree;
+
 class Scene
 {
 public:
@@ -51,7 +53,10 @@ public:
     const std::vector<Light*>& GetLights() const {return mLights;}
     
     ~Scene();
+    AABB GetBounds() const;
+    const std::vector<SceneObject*>& GetSceneObjects() const {return mSceneObjects;}
     
+    void BuildOctree();
 private:
     Camera mCamera;
     
@@ -60,4 +65,6 @@ private:
     std::vector<Light*> mLights;
     
     std::map<std::string, Material*> mMaterials;
+    
+    Octree* mOctree = nullptr;
 };

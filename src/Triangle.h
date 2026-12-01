@@ -7,6 +7,7 @@ public:
     Triangle(SceneObject* pSceneObject, const Vector3f positions[3], const Vector2f uvs[3], const Vector3f normals[3]);
     virtual bool Intersect(Ray ray, Intersection& isect) const override;
     virtual void Sample(Vector3f& p, Vector3f& normal, float& pdf) const override;
+    virtual AABB GetBounds() const override;
 private:
     //局部坐标系下三角形顶点位置和法线
     Vector3f mPositions[3];

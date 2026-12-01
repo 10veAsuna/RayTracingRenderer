@@ -364,7 +364,8 @@ namespace
                     uvs[1] = ReadVector2(primitive, "uv1");
                     uvs[2] = ReadVector2(primitive, "uv2");
                 }
-                object->CreatePrimitive<Triangle>(positions, uvs);
+                const Vector3f normals[3] = {};
+                object->CreatePrimitive<Triangle>(positions, uvs, normals);
             }
             else if (type == "sphere")
             {
@@ -906,7 +907,8 @@ namespace
                     }
                     if (uvCount != 0 && uvCount != 3)
                         throw SceneError(primitive, "Triangle needs exactly three UV elements when UVs are supplied");
-                    object->CreatePrimitive<Triangle>(vertices, uvs);
+                    const Vector3f normals[3] = {};
+                    object->CreatePrimitive<Triangle>(vertices, uvs, normals);
                 }
                 else
                 {

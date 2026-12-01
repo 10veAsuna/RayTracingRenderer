@@ -1,14 +1,27 @@
 ﻿#include "Scene.h"
 
+#include "Octree.h"
+
 SceneObject* Scene::Intersect(Ray ray, Intersection& isect) const
 {
     SceneObject* pHitObject = nullptr;
-    for (SceneObject* pSceneObject : mSceneObjects)
+
+
+    if (mOctree)
     {
-        if (pSceneObject->Intersect(ray, isect))
+        Primitive* pHitPrimitive = mOctree->RayIntersect(ray, isect);
+        if (pHitPrimitive)
+            pHitObject = pHitPrimitive->GetSceneObjcet();
+    }
+    else
+    {
+        for (SceneObject* pSceneObject : mSceneObjects)
         {
-            ray.maxt = isect.t;
-            pHitObject = pSceneObject;
+            if (pSceneObject->Intersect(ray, isect))
+            {
+                ray.maxt = isect.t;
+                pHitObject = pSceneObject;
+            }
         }
     }
     return pHitObject;
@@ -23,6 +36,9 @@ SceneObject* Scene::CreateSceneObject(const Vector3f& position, const Vector3f& 
 
 Scene::~Scene()
 {
+    if (mOctree)
+        delete mOctree;
+    
     for (SceneObject* pSceneObject : mSceneObjects)
     {
         delete pSceneObject;
@@ -37,3 +53,22 @@ Scene::~Scene()
         delete pair.second;
     }
 }
+
+AABB Scene::GetBounds() const
+{
+    AABB bounds;
+    for (const auto& sceneObject : mSceneObjects)
+    {
+        AABB objectBounds = sceneObject->GetBounds();
+        bounds.min = glm::min(bounds.min, objectBounds.min);
+        bounds.max = glm::max(bounds.max, objectBounds.max);
+    }
+    return bounds;
+}
+
+void Scene::BuildOctree()
+{
+    mOctree = new Octree(this);
+}
+
+

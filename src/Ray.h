@@ -30,3 +30,29 @@ struct Intersection
     float t;
 };
 
+struct AABB
+{
+    Vector3f min = Vector3f(FLT_MAX);
+    Vector3f max = Vector3f(-FLT_MAX);
+};
+
+//slab method
+inline bool RayIntersectAABB(const Ray& ray, const AABB& aabb)
+{
+    float mint = ray.mint;
+    float maxt = ray.maxt;
+    for (int i = 0; i < 3; ++i)
+    {
+        if (fabs(ray.direction[i]) < 1e-6f)
+            continue;
+        float t0 = (aabb.min[i] - ray.origin[i]) / ray.direction[i];
+        float t1 = (aabb.max[i] - ray.origin[i]) / ray.direction[i];
+        if (t0 > t1)
+            std::swap(t0, t1);
+        mint = glm::max(mint, t0);
+        maxt = glm::min(maxt, t1);
+        if (mint > maxt)
+            return false;
+    }
+    return true;
+}
